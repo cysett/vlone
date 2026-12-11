@@ -12,8 +12,5 @@
 ## Git Remotes
 
 - `upstream`: `https://github.com/skuza-oss/vodka.git` (fetch only; push is `DISABLED`).
-- `origin`: Not yet configured. Set your independent VLONE repository with:
-  ```powershell
-  git remote add origin <your-vlone-repo-url>
-  ```
+- `origin`: `https://github.com/cysett/vlone.git` (independent VLONE repository).
 - **Rule:** Never push modifications to `upstream`. Never pull/merge upstream updates automatically.
