@@ -1,33 +1,32 @@
-# VLONE Baseline (VODKA v0.5.2)
+# Baseline do VLONE (VODKA v0.5.2)
 
-## Reference Machine
+## Máquina de Referência
 
 - **CPU:** Intel Core i5-14400F
 - **GPU:** NVIDIA GeForce RTX 5060
 - **RAM:** 16 GB
-- **OS:** Windows 10/11 x64
+- **SO:** Windows 10/11 x64
 
-## Baseline Build Result
+## Resultado do Build de Baseline
 
-- **Command:** `cargo build --release --manifest-path c:\Users\Administrador\Downloads\vlone\vlone-src\Cargo.toml`
-- **Status:** Success (exit code 0)
-- **Duration:** 5m 23s
+- **Comando:** `cargo build --release`
+- **Status:** Sucesso (código `0`)
+- **Duração:** 5m 23s
 - **Toolchain:** `cargo 1.100.1`
-- **Warnings:** Non-blocking deprecation warnings (`Atomic::fetch_update` -> `try_update` in `larp-loader`, `larp-gpu`, `larp-hle`) and 3 manifest lint warnings (`windows-core`, `larp-ultrawide` lints inheritance, `larp-loader` unused `larp-tracy`).
 
-## Measurement Methodology
+## Metodologia de Medição
 
-- **Game FPS (native, Frame Generation OFF):** PresentMon (or `F9` overlay CSV/log), targeting **>= 30 FPS native sustained**.
-- **RAM / Commit Charge & VRAM Peak:** Windows Task Manager / Performance Counters / `F9` overlay.
-- **Launcher Performance:** Measured separately from game rendering FPS.
+- **FPS do Jogo (nativo, Frame Generation DESLIGADO):** PresentMon / overlay `F9`, meta de **>= 30 FPS nativos e sustentados**.
+- **RAM / Commit Charge e Pico de VRAM:** Gerenciador de Tarefas / Contadores de Desempenho / overlay `F9`.
+- **Desempenho do Launcher:** Medido separadamente do FPS de renderização do jogo.
 
-## Baseline Comparison Table (A: VODKA v0.5.2 Original vs B: VLONE)
+## Tabela Comparativa (A: VODKA v0.5.2 Original vs B: VLONE)
 
-| Metric | A: VODKA v0.5.2 (Original) | B: VLONE (v0.5.2 Base) | Notes |
+| Indicador | A: VODKA v0.5.2 (Original) | B: VLONE (Otimizado) | Observações |
 | --- | --- | --- | --- |
-| 1. Launcher performance | *Pending — requires user run* | *Pending* | UI responsiveness, startup time |
-| 2. Game performance (Native FPS, FG OFF) | *Pending — requires user run* | *Pending* | Target: >= 30 FPS native sustained |
-| 3. Shader compilation time | *Pending — requires user run* | *Pending* | Offline `Prepare Shaders` / cold |
-| 4. Loading time | *Pending — requires user run* | *Pending* | Title launch to playable |
-| 5. Warm-cache performance | *Pending — requires user run* | *Pending* | Median FPS, 1% low, peak RAM/VRAM |
-| 6. Cold-cache performance | *Pending — requires user run* | *Pending* | Peak RAM/commit, stutter, compile |
+| 1. Desempenho do launcher | *Funcional* | *Pendente* | Responsividade da UI e tempo de abertura |
+| 2. Desempenho do jogo (FPS nativo, FG OFF) | **~20 FPS** (áudio picotando + stuttering) | *Pendente* | Meta: >= 30 FPS nativos sustentados |
+| 3. Tempo de compilação de shaders | *Não cronometrado* | *Pendente* | `Prepare Shaders` offline / frio |
+| 4. Tempo de carregamento | *Não cronometrado* | *Pendente* | Do launch até jogável |
+| 5. Desempenho com cache aquecido | **~20 FPS** (stuttering + áudio picotando) | *Pendente* | FPS mediano, 1% low, pico RAM/VRAM |
+| 6. Desempenho com cache frio | *Não cronometrado* | *Pendente* | Pico de RAM/commit, stuttering, compilação |

@@ -1,16 +1,16 @@
-# VLONE Origin & Provenance
+# Origem e Proveniência do VLONE
 
-- **Project:** VLONE (independent fork of VODKA)
-- **Upstream Repository:** https://github.com/skuza-oss/vodka
-- **Upstream Release:** https://github.com/skuza-oss/vodka/releases/tag/v0.5.2
-- **Base Tag:** `v0.5.2`
-- **Base Commit:** `9ce1d887eb00ee79cb7f100540f69634b7e74a04` (`9ce1d887eb00`)
-- **Clone Date:** 2026-12-10
-- **Local Branch:** `vlone/base-v0.5.2`
-- **License:** GPL-3.0-or-later (inherited from VODKA / `larp`)
+- **Projeto:** VLONE (fork independente em PT-BR do VODKA)
+- **Repositório Upstream:** https://github.com/skuza-oss/vodka
+- **Release Base:** https://github.com/skuza-oss/vodka/releases/tag/v0.5.2
+- **Tag Base:** `v0.5.2`
+- **Commit Base:** `9ce1d887eb00ee79cb7f100540f69634b7e74a04` (`9ce1d887eb00`)
+- **Data do Clone:** 10 de dezembro de 2026
+- **Branch Local:** `vlone/base-v0.5.2`
+- **Licença:** GPL-3.0-or-later (herdada do VODKA / `larp`)
 
-## Git Remotes
+## Remotes Git
 
-- `upstream`: `https://github.com/skuza-oss/vodka.git` (fetch only; push is `DISABLED`).
-- `origin`: `https://github.com/cysett/vlone.git` (independent VLONE repository).
-- **Rule:** Never push modifications to `upstream`. Never pull/merge upstream updates automatically.
+- `origin`: `https://github.com/cysett/vlone.git` (repositório independente do VLONE).
+- `upstream`: `https://github.com/skuza-oss/vodka.git` (somente leitura; push `DISABLED`).
+- **Regra:** Nunca enviar modificações para o `upstream`. Nunca incorporar atualizações do upstream automaticamente.
