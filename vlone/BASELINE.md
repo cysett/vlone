@@ -22,11 +22,13 @@
 
 ## Tabela Comparativa (A: VODKA v0.5.2 Original vs B: VLONE)
 
-| Indicador | A: VODKA v0.5.2 (Original) | B: VLONE (Otimizado) | Observações |
-| --- | --- | --- | --- |
-| 1. Desempenho do launcher | *Funcional* | *Pendente* | Responsividade da UI e tempo de abertura |
-| 2. Desempenho do jogo (FPS nativo, FG OFF) | **~20 FPS** (áudio picotando + stuttering) | *Pendente* | Meta: >= 30 FPS nativos sustentados |
-| 3. Tempo de compilação de shaders | *Não cronometrado* | *Pendente* | `Prepare Shaders` offline / frio |
-| 4. Tempo de carregamento | *Não cronometrado* | *Pendente* | Do launch até jogável |
-| 5. Desempenho com cache aquecido | **~20 FPS** (stuttering + áudio picotando) | *Pendente* | FPS mediano, 1% low, pico RAM/VRAM |
-| 6. Desempenho com cache frio | *Não cronometrado* | *Pendente* | Pico de RAM/commit, stuttering, compilação |
+> **Nota:** Segundo o log `RTXMFG-vodka-10E4AF0A934ED953.log`, a medição inicial de `~20 FPS` foi feita com **Frame Generation 2x ativo** (`gameFG=1`). É necessário remedir com **Frame Generation DESLIGADO** para obter o FPS nativo real.
+
+| Indicador | A: VODKA v0.5.2 (Original) | A + `teste-001` (env) | B: VLONE-001 | Observações |
+| --- | --- | --- | --- | --- |
+| 1. Desempenho do launcher | *Funcional* | *Pendente* | *Pendente* | Responsividade da UI e tempo de abertura |
+| 2. Desempenho do jogo (FPS nativo, FG OFF) | **~20 FPS*** (áudio picotando + stuttering) | *Pendente* | *Pendente* | Meta: >= 30 FPS nativos sustentados |
+| 3. Tempo de compilação de shaders | *Não cronometrado* | *Pendente* | *Pendente* | `Prepare Shaders` offline / frio |
+| 4. Tempo de carregamento | *Não cronometrado* | *Pendente* | *Pendente* | Do launch até jogável |
+| 5. Desempenho com cache aquecido | **~20 FPS*** (stuttering + áudio picotando) | *Pendente* | *Pendente* | FPS mediano, 1% low, pico RAM/VRAM |
+| 6. Desempenho com cache frio | *Não cronometrado* | *Pendente* | *Pendente* | Pico de RAM/commit, stuttering, compilação |

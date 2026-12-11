@@ -1,15 +1,15 @@
-# VLONE Shader & Pipeline Cache Policy
+# Política de Cache de Shaders e Pipelines do VLONE
 
-VODKA v0.5.2 preserves shader caches from `v0.5.0` and `v0.5.1` without full recompilation. VLONE must maintain this behavior.
+O VODKA v0.5.2 preserva caches de shaders das versões `v0.5.0` e `v0.5.1` sem recompilação completa. O VLONE mantém exatamente esse comportamento.
 
-## Cache Locations
+## Caminhos de Cache
 
-- Default cache root: `%LOCALAPPDATA%\larp\cache` (overridable via `LARP_CACHE_DIR`).
-- Shader cache subdirectory: `LARP_CACHE_DIR/shaders` (configured in `apps/larp/src/run.rs:33` and `apps/larp/src/translate.rs:929`).
-- Note: The cache directory name `larp` is inherited and must NOT be renamed to `vlone` without an explicit migration path, as doing so would orphan existing caches.
+- Raiz padrão do cache: `%LOCALAPPDATA%\larp\cache` (configurável via `LARP_CACHE_DIR`).
+- Subdiretório de shaders: `LARP_CACHE_DIR/shaders` (definido em `apps/larp/src/run.rs:33` e `apps/larp/src/translate.rs:929`).
+- **Atenção:** O nome `larp` no diretório de cache é herdado e **não** deve ser renomeado para `vlone` sem migração explícita, para não invalidar caches existentes.
 
-## Cache Key & Hash Sensitivity
+## Sensibilidade de Chaves e Hashes
 
-- `crates/larp-gpu/src/shader_cache.rs:174` hashes `larp_shader::sources()` together with `include_str!("shader_cache.rs")`. Any edit to `shader_cache.rs` or `larp-shader` source files invalidates the shader cache!
-- Post-processing toggles (`DepthOfField`, `Vignette`, `DarkEdges`, `HeatHaze`) in `crates/larp-hle/src/settings.rs:273-276` key only the affected programs.
-- **Rule:** Do NOT rename `"vodka"` / `"larp"` identifiers that feed cache paths, keys, or hashes. Do NOT modify `shader_cache.rs` or `larp-shader` sources for purely cosmetic/textual changes.
+- `crates/larp-gpu/src/shader_cache.rs:174` calcula o hash usando `larp_shader::sources()` junto com `include_str!("shader_cache.rs")`. Qualquer edição em `shader_cache.rs` ou nos arquivos de `larp-shader` invalida o cache de shaders.
+- Os toggles de pós-processamento (`DepthOfField`, `Vignette`, `DarkEdges`, `HeatHaze`) em `crates/larp-hle/src/settings.rs:273-276` alteram a chave apenas dos programas afetados.
+- **Regra:** Não renomear identificadores `"vodka"` / `"larp"` que alimentam caminhos, chaves ou hashes de cache. Não alterar `shader_cache.rs` nem `larp-shader` por motivos puramente cosméticos.

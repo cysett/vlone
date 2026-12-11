@@ -11,6 +11,12 @@ Fork independente em PT-BR do **[VODKA v0.5.2](https://github.com/skuza-oss/vodk
 - **Máquina de referência:** Intel Core i5-14400F · NVIDIA GeForce RTX 5060 · 16 GB RAM · Windows 10/11 x64.
 - **Preservação de cache:** Manter compatibilidade com caches de shaders do VODKA `v0.5.0`/`v0.5.1`/`v0.5.2` (não invalidar caches por renomeação).
 
+## Estado Atual
+
+- **Investigação 001:** [vlone/INVESTIGACAO-001.md](vlone/INVESTIGACAO-001.md) — diagnóstico do áudio picotando e stuttering em CPUs híbridas (`i5-14400F`).
+- **Teste rápido (sem recompilar):** [vlone/testes/teste-001-perfil-12t.ps1](vlone/testes/teste-001-perfil-12t.ps1) — simula o perfil `<= 12T` via variáveis de ambiente.
+- **Alteração VLONE-001:** detecção automática dos P-cores em `crates/larp-gpu/src/cpuclass.rs` para reativar as proteções de 6C/12T sem perder compatibilidade.
+
 ## Documentação Técnica (`vlone/`)
 
 - [vlone/ORIGIN.md](vlone/ORIGIN.md) — Origem exata (`v0.5.2`, commit `9ce1d887eb00`), licença e remotes.

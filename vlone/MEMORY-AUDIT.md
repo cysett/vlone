@@ -1,25 +1,25 @@
-# VLONE Memory Audit (v0.5.2 Baseline)
+# Auditoria de Memória do VLONE (Base v0.5.2)
 
-This document records the existing v0.5.2 memory-management mechanisms before any VLONE optimizations are attempted.
+Este documento registra os mecanismos de gerenciamento de memória existentes na `v0.5.2` antes de qualquer otimização de memória no VLONE.
 
-## 1. Pipeline Blob Writer Queue & Condvar Backpressure
+## 1. Fila Limitada de Escrita de Pipelines e Backpressure por Condvar
 
-- **Location:** `crates/larp-gpu/src/pipeline/blobs.rs:804-895`
-- **Mechanism:**
-  - `queue_cap(headroom)` (`blobs.rs:807-809`) computes `(h / 8).clamp(QUEUE_FLOOR, QUEUE_CAP)` from `crate::host::available_commit_headroom()` (`crates/larp-gpu/src/host.rs:610`), capping at `QUEUE_CAP` (256 MiB per v0.5.2 changelog).
-  - `queue()` (`blobs.rs:877-895`) acquires `len` bytes from `QUEUED_BYTES` with `room_patience()`.
-  - Worker threads (`waits_for_room()`, `blobs.rs:795-797`) block on a Condvar up to `ROOM_PATIENCE`; title threads use `Duration::ZERO` and drop the blob if full (incrementing `COUNTS.no_room` and logging once).
-  - Writer threads (`writer_count(logical)`, `blobs.rs:841-843`) are clamped to `(logical / 4).clamp(2, 4)` (3–4 writers on an i5-14400F).
+- **Local:** `crates/larp-gpu/src/pipeline/blobs.rs:804-895`
+- **Mecanismo:**
+  - `queue_cap(headroom)` (`blobs.rs:807-809`) calcula `(h / 8).clamp(QUEUE_FLOOR, QUEUE_CAP)` a partir de `crate::host::available_commit_headroom()` (`crates/larp-gpu/src/host.rs:610`), limitado a `QUEUE_CAP` (256 MiB conforme changelog da v0.5.2).
+  - `queue()` (`blobs.rs:877-895`) reserva `len` bytes de `QUEUED_BYTES` com `room_patience()`.
+  - Threads worker (`waits_for_room()`, `blobs.rs:795-797`) aguardam em `Condvar` até `ROOM_PATIENCE`; threads do título usam `Duration::ZERO` e descartam o blob se a fila estiver cheia (incrementando `COUNTS.no_room`).
+  - Quantidade de writers (`writer_count(logical)`, `blobs.rs:841-843`) é limitada a `(logical / 4).clamp(2, 4)`.
 
-## 2. Commit Headroom Throttling for Pipeline Compilation
+## 2. Throttling de Compilação por Commit Headroom
 
-- **Location:** `crates/larp-gpu/src/pipeline/make.rs:1482-1493, 1821` and `crates/larp-gpu/src/pipeline.rs:1083`
-- **Mechanism:**
-  - `effective_compile_slots(max_threads, commit_headroom)` scales down active compilation workers as `available_commit_headroom()` drops.
-  - `wait_for_commit_headroom(i)` throttles bulk compile workers when Windows commit headroom is low.
+- **Local:** `crates/larp-gpu/src/pipeline/make.rs:1482-1493, 1821` e `crates/larp-gpu/src/pipeline.rs:1083`
+- **Mecanismo:**
+  - `effective_compile_slots(max_threads, commit_headroom)` reduz os workers de compilação quando `available_commit_headroom()` cai abaixo de `COMMIT_LOW_BYTES` (4 GiB).
+  - `wait_for_commit_headroom(i)` pausa workers extras quando o commit headroom do Windows está baixo.
 
-## 3. Candidate Profiling Points (No Changes Yet)
+## 3. Pontos Candidatos para Profiling Futuro
 
-- Measure `COUNTS.room_wait` and `COUNTS.no_room` during cold shader/pipeline compilation on 16 GB RAM (i5-14400F + RTX 5060).
-- Profile peak commit charge and working set during `translate.rs` offline pre-warming vs in-game compilation.
-- Profile VRAM headroom reservation in `larp-gpu` on 8 GB RTX 5060.
+- Medir `COUNTS.room_wait` e `COUNTS.no_room` durante compilação fria em 16 GB de RAM (`i5-14400F + RTX 5060`).
+- Medir pico de commit charge e working set durante `translate.rs` offline vs compilação em jogo.
+- Avaliar reserva de headroom de VRAM na RTX 5060 (8 GB).
