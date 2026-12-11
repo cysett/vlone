@@ -5872,12 +5872,13 @@ impl Drop for MmcssGuard {
 /// `THREAD_PRIORITY_ABOVE_NORMAL` on `<=12T` CPUs (avoiding MMCSS real-time
 /// priority inversion on 6-core CPUs while keeping frame submission and fence
 /// landing above normal translator/streaming workers).
+/// VLONE-001: usa processadores da classe mais rápida (P-cores) em CPUs híbridas.
 fn boost_mmcss_games() -> MmcssGuard {
     static USE_MMCSS: OnceLock<bool> = OnceLock::new();
     let use_mmcss = *USE_MMCSS.get_or_init(|| match std::env::var("LARP_MMCSS_RELAY").ok().as_deref().map(str::trim) {
         Some("1" | "on" | "true" | "ON" | "TRUE") => true,
         Some("0" | "off" | "false" | "OFF" | "FALSE") => false,
-        _ => std::thread::available_parallelism().map_or(8, |n| n.get()) > 12,
+        _ => crate::cpuclass::frame_logical() > 12, // VLONE-001
     });
     use windows::Win32::System::Threading::{
         GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_ABOVE_NORMAL,
