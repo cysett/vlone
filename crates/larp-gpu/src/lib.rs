@@ -87,6 +87,7 @@ mod fillclose;
 mod formatviews;
 mod halves;
 mod host;
+pub mod cpuclass; // VLONE-001
 mod indirect;
 pub mod list;
 #[cfg(feature = "diagnostics")]

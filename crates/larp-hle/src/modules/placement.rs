@@ -610,7 +610,7 @@ fn title_priority_max() -> Option<i32> {
                 return Some(v.clamp(-2, 15));
             }
         }
-        let logical = std::thread::available_parallelism().map_or(8, |n| n.get());
+        let logical = larp_gpu::cpuclass::frame_logical(); // VLONE-001: usa processadores da classe mais rápida (P-cores) em CPUs híbridas
         if logical <= 12 {
             tracing::info!(
                 max_priority = 1,
