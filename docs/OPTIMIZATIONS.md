@@ -12,7 +12,7 @@ Upstream baseline: VODKA v0.5.4
 - **Modificado:** Criado `crates/larp-gpu/src/cpuclass.rs` (`fast_class_logical()` e `frame_logical()`) e substituído `available_parallelism()` nos 4 pontos citados.
 - **Motivo:** Eliminar picotes no áudio e reduzir stuttering no `i5-14400F` reativando as proteções de `<= 12T`.
 - **Resultado esperado:** Fim do picote de áudio e menos stuttering; FPS nativo igual ou maior.
-- **Resultado medido:** *Pendente (aguardando medição A/B do usuário na v0.5.4 com FG OFF).*
+- **Resultado medido:** **15–20 FPS** média, **5 FPS** 1% low, áudio OK — **sem ganho mensurável** em relação ao `v0.5.4` original (`A`). O gargalo real dos 15–20 FPS / 5 FPS 1% low está em outro ponto (provavelmente GPU/VRAM 8 GB, compilação/pipeline ou CPU/present).
 - **Possíveis efeitos colaterais:** Menos submits paralelos por frame (`parts = 2`, `min_weight = 512`) em CPUs híbridas com `<= 12` P-threads; em CPUs com `> 12` P-threads nada muda.
 
 ---

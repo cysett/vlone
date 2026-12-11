@@ -15,14 +15,14 @@ Upstream baseline: VODKA v0.5.4
 
 | Métrica | A: VODKA v0.5.4 (Original) | A + `teste-001` (env) | B: VLONE-001 |
 | --- | --- | --- | --- |
-| FPS médio (nativo) | *Pendente* | *Pendente* | *Pendente* |
-| 1% low | *Pendente* | *Pendente* | *Pendente* |
-| 0,1% low | *Pendente* | *Pendente* | *Pendente* |
-| Frame time (ms) | *Pendente* | *Pendente* | *Pendente* |
-| RAM (uso / pico) | *Pendente* | *Pendente* | *Pendente* |
-| VRAM (uso / pico) | *Pendente* | *Pendente* | *Pendente* |
-| CPU (%) | *Pendente* | *Pendente* | *Pendente* |
-| GPU (%) | *Pendente* | *Pendente* | *Pendente* |
-| Tempo de compilação | *Pendente* | *Pendente* | *Pendente* |
-| Tempo de carregamento | *Pendente* | *Pendente* | *Pendente* |
-| Estabilidade após 15 min | *Pendente* | *Pendente* | *Pendente* |
+| FPS médio (nativo) | **15–20 FPS** (áudio OK) | *Dispensado* | **15–20 FPS** (áudio OK) |
+| 1% low | **5 FPS** | *Dispensado* | **5 FPS** |
+| 0,1% low | *Não medido* | *Pendente* | *Pendente* |
+| Frame time (ms) | *Não medido* | *Pendente* | *Pendente* |
+| RAM (uso / pico) | *Não medido* | *Pendente* | *Pendente* |
+| VRAM (uso / pico) | *Não medido* | *Pendente* | *Pendente* |
+| CPU (%) | *Não medido* | *Pendente* | *Pendente* |
+| GPU (%) | *Não medido* | *Pendente* | *Pendente* |
+| Tempo de compilação | *Não medido* | *Pendente* | *Pendente* |
+| Tempo de carregamento | *Não medido* | *Pendente* | *Pendente* |
+| Estabilidade após 15 min | **13m 20s** (sem crash) | *Pendente* | *Pendente* |
